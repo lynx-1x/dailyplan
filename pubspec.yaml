@@ -1,4 +1,4 @@
-name: harirapi
+name: dailyplan
 description: Aplikasi perencanaan harian berbasis Flutter untuk Android.
 publish_to: 'none'
 version: 1.0.0+1

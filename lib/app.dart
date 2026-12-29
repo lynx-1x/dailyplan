@@ -7,15 +7,15 @@ import 'providers/theme_provider.dart';
 import 'ui/screens/login_screen.dart';
 import 'ui/screens/home_screen.dart';
 
-class HariRapiApp extends StatelessWidget {
-  const HariRapiApp({super.key});
+class DailyPlanApp extends StatelessWidget {
+  const DailyPlanApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Consumer2<AuthProvider, ThemeProvider>(
       builder: (context, auth, theme, _) {
         return MaterialApp(
-          title: 'HariRapi',
+          title: 'DailyPlan',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),

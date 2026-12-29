@@ -27,7 +27,7 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('HariRapi', style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
+              Text('DailyPlan', style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
               const SizedBox(height: 8),
               Text('Rencana harian berbasis waktu', textAlign: TextAlign.center),
               const SizedBox(height: 32),

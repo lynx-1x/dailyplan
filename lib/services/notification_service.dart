@@ -25,7 +25,7 @@ class NotificationService {
     final tzWhen = tz.TZDateTime.from(when, tz.local);
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
-        'harirapi_reminders',
+        'dailyplan_reminders',
         'Pengingat Kegiatan',
         channelDescription: 'Pengingat kegiatan harian',
         importance: Importance.high,

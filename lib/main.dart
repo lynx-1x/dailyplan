@@ -28,7 +28,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => NoteProvider()),
         ChangeNotifierProvider(create: (_) => TipsProvider()),
       ],
-      child: const HariRapiApp(),
+      child: const DailyPlanApp(),
     ),
   );
 }
