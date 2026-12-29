@@ -1,6 +1,6 @@
 # DailyPlan
 
-Aplikasi perencanaan harian berbasis blok waktu untuk Android  .
+Aplikasi perencanaan harian berbasis blok waktu untuk Android.
 
 ## Fitur
 
