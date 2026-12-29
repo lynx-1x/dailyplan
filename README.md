@@ -12,7 +12,7 @@ Aplikasi perencanaan harian berbasis blok waktu untuk Android.
 - Tampilan mingguan
 - Catatan akhir hari dan ringkasan penyelesaian
 - Mode gelap
-- Tips dari API publik dengan muat bertahap
+- Tips dari API publik: tab Tips menampilkan daftar kartu dari internet (JSONPlaceholder). Saat tab dibuka, 15 item pertama dimuat. Scroll ke bawah untuk memuat 15 item berikutnya. Data yang sudah dimuat disimpan di HP, jadi tidak perlu internet lagi untuk item yang sama. Ini data contoh, bukan tips rencana harian asli.
 
 ## Teknologi
 
