@@ -1,0 +1,53 @@
+name: DailyPlan Android
+on:
+  push:
+    branches: [master, rebuild-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.7'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze
+      - run: flutter test --reporter expanded
+      - run: flutter build apk --release --no-pub
+      - run: |
+          cp build/app/outputs/flutter-apk/app-release.apk DailyPlanPlus.apk
+          sha256sum DailyPlanPlus.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DailyPlanPlus
+          path: |
+            DailyPlanPlus.apk
+            SHA256SUMS
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/master'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: DailyPlanPlus
+      - name: Publish classroom build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create "v2.0.${GITHUB_RUN_NUMBER}" DailyPlanPlus.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DailyPlan+ • Android #${GITHUB_RUN_NUMBER}" --notes "APK demo Kelompok 12. Android 8+. ID aplikasi baru, tanpa migrasi. Ditandatangani dengan kunci debug sementara untuk pengujian kelas. Cadangkan data sebelum mengganti build."
