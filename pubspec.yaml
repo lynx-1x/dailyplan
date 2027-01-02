@@ -1,31 +1,25 @@
 name: dailyplan
-description: Aplikasi perencanaan harian berbasis Flutter untuk Android.
-publish_to: 'none'
-version: 1.0.0+1
-
+description: Agenda offline Kelompok 12 UNIDA Gontor
+publish_to: none
+version: 2.0.0+20
 environment:
-  sdk: ^3.14.2
-
+  sdk: '>=3.9.0 <4.0.0'
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
-  sqflite: ^2.4.1
-  path_provider: ^2.1.5
-  flutter_local_notifications: ^18.0.1
-  http: ^1.2.2
-  provider: ^6.1.2
-  shared_preferences: ^2.3.3
-  intl: ^0.19.0
-  path: ^1.9.0
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  sqflite: ^2.4.2
+  flutter_secure_storage: ^9.2.4
+  cryptography: ^2.7.0
+  http: ^1.4.0
+  flutter_local_notifications: 19.5.0
   timezone: ^0.10.1
-  uuid: ^4.5.1
-  crypto: ^3.0.6
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
-
+  sqflite_common_ffi: 2.3.6
+  sqlite3: ^2.7.6
 flutter:
   uses-material-design: true
