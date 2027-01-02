@@ -27,13 +27,13 @@ jobs:
       - run: flutter test --reporter expanded
       - run: flutter build apk --release --no-pub
       - run: |
-          cp build/app/outputs/flutter-apk/app-release.apk DailyPlanPlus.apk
-          sha256sum DailyPlanPlus.apk > SHA256SUMS
+          cp build/app/outputs/flutter-apk/app-release.apk "DailyPlan V2.apk"
+          sha256sum "DailyPlan V2.apk" > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: DailyPlanPlus
+          name: DailyPlanV2
           path: |
-            DailyPlanPlus.apk
+            "DailyPlan V2.apk"
             SHA256SUMS
   publish:
     needs: verify
@@ -44,10 +44,10 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: DailyPlanPlus
+          name: DailyPlanV2
       - name: Publish classroom build
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS
-          gh release create "v2.0.${GITHUB_RUN_NUMBER}" DailyPlanPlus.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DailyPlan+ • Android #${GITHUB_RUN_NUMBER}" --notes "APK demo Kelompok 12. Android 8+. ID aplikasi baru, tanpa migrasi. Ditandatangani dengan kunci debug sementara untuk pengujian kelas. Cadangkan data sebelum mengganti build."
+          gh release create "v2.0.${GITHUB_RUN_NUMBER}" "DailyPlan V2.apk" SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Aplikasi DailyPlan v2" --notes "Aplikasi DailyPlan v2"
