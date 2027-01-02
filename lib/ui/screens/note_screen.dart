@@ -21,6 +21,7 @@ class _NoteScreenState extends State<NoteScreen> {
     super.initState();
     final date = context.read<AgendaProvider>().date;
     context.read<NoteProvider>().load(date).then((_) {
+      if (!mounted) return;
       final n = context.read<NoteProvider>().note;
       if (n != null) {
         _good.text = n.good;

@@ -12,7 +12,8 @@ Aplikasi perencanaan harian berbasis blok waktu untuk Android.
 - Tampilan mingguan
 - Catatan akhir hari dan ringkasan penyelesaian
 - Mode gelap
-- Tips dari API publik: tab Tips menampilkan daftar kartu dari internet (JSONPlaceholder). Saat tab dibuka, 15 item pertama dimuat. Scroll ke bawah untuk memuat 15 item berikutnya. Data yang sudah dimuat disimpan di HP, jadi tidak perlu internet lagi untuk item yang sama. Ini data contoh, bukan tips rencana harian asli.
+- Tips perencanaan harian: tab Tips menampilkan daftar kartu tips dalam bahasa Indonesia. Saat tab dibuka, 15 item pertama dimuat. Scroll ke bawah untuk memuat 15 item berikutnya. Data tersedia langsung di aplikasi, tanpa koneksi internet.
+- Kutipan motivasi: tab Tips juga menampilkan satu kutipan dari API publik eksternal (ZenQuotes) sebagai contoh penggunaan External Public API.
 
 ## Teknologi
 
@@ -28,6 +29,11 @@ Aplikasi perencanaan harian berbasis blok waktu untuk Android.
 flutter pub get
 flutter run
 ```
+
+## Kontributor
+
+- aripinsuprianto118@gmail.com
+- abdullahtsaqifcakrawibowo70@student.cs.unida.gontor.ac.id
 
 ## Build APK
 
