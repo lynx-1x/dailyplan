@@ -33,7 +33,7 @@ jobs:
         with:
           name: DailyPlanV2
           path: |
-            "DailyPlan V2.apk"
+            DailyPlan V2.apk
             SHA256SUMS
   publish:
     needs: verify
